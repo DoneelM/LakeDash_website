@@ -5,9 +5,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06080C">
-  <title>LakeDash · Many dashboards. One shared app.</title>
+  <title>LakeDash · Agent-built dashboards, governed by default.</title>
   <meta name="description" content="An open-source, agent-first framework for dashboards on Databricks. Ask your coding agent for a dashboard; it builds, checks and proposes it, and CI/CD deploys it to a shared app or department portals, with Unity Catalog governance.">
-  <meta property="og:title" content="LakeDash · Many dashboards. One shared app.">
+  <meta property="og:title" content="LakeDash · Agent-built dashboards, governed by default.">
   <meta property="og:description" content="Your coding agent. Your dashboard design. A shared home on Databricks.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lakedash.dev/">
@@ -28,7 +28,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="wordmark" href="#" aria-label="LakeDash home"><img src="./assets/logo.svg" width="32" height="32" alt="">LakeDash<span class="brand-dot">/</span></a>
-  <nav aria-label="Main navigation"><a href="#approach">The approach</a><a href="#dashboards">Dashboards</a><a href="#costs">Costs</a><a href="#build">Build with it</a><a href="./features/">Features</a></nav>
+  <nav aria-label="Main navigation"><a href="#build">How it works</a><a href="#governance">Governance</a><a href="#dashboards">Dashboards</a><a href="#costs">Costs</a><a href="#get-started">Get started</a><a href="./features/">Features</a></nav>
   <div class="header-actions">
     <div class="site-modes" role="group" aria-label="Website mode">
       <a href="./" aria-current="page">Human</a>
@@ -42,10 +42,10 @@
     <div class="hero-grid" aria-hidden="true" data-sc-parallax="-0.06"></div>
     <div class="hero-copy">
       <p class="eyebrow"><span class="status-mark" aria-hidden="true"></span> Open-source · Agent-first · Built on Databricks</p>
-      <h1 id="hero-title">Many dashboards.<br>One <em>shared app.</em></h1>
+      <h1 id="hero-title">Agent-built dashboards.<br>Governed <em>by default.</em></h1>
       <p class="hero-lede">Your coding agent. Your dashboard design.<br>A shared home on your lakehouse.</p>
-      <p class="hero-description">Ask Claude Code, Codex, Cursor or your preferred agent for a dashboard. It reads the project’s instructions before the first step, then designs the page, writes the SQL, runs the checks and opens the pull request. CI/CD deploys it to a shared Databricks App when you merge. Use one portal for the team, or separate portals by department.</p>
-      <div class="hero-actions"><a class="button primary" href="#dashboards">Explore the dashboards <span aria-hidden="true">↘</span></a><a class="text-link" href="https://github.com/DoneelM/LakeDash">View on GitHub <span aria-hidden="true">↗</span></a></div>
+      <p class="hero-description">Ask Claude Code, Codex, Cursor or your preferred agent for a dashboard. It reads the project’s instructions first, then designs the page, writes read-only SQL, runs the checks and opens the pull request. Your team reviews it, CI/CD deploys it, and Unity Catalog still decides who sees what.</p>
+      <div class="hero-actions"><a class="button primary" href="#build">See how it works <span aria-hidden="true">↘</span></a><a class="text-link" href="#dashboards">Explore the dashboards <span aria-hidden="true">↘</span></a></div>
       <div class="hero-note"><span class="mono">Made by a report builder.</span><span>Working pilot. Real users.</span></div>
     </div>
     <div class="hero-art" aria-label="Real LakeDash dashboard screenshots arranged in layers">
@@ -55,6 +55,81 @@
       <div class="hero-front plane" data-sc-parallax="-0.02"><div class="hero-screen" data-sc-tilt="3"><img src="./assets/city-trips.jpg" width="1280" height="679" alt="LakeDash City Trips dashboard with date filters, KPI tiles, a line chart and an hourly heatmap" fetchpriority="high"></div></div>
       <div class="file-tag" data-sc-parallax="-0.18"><span class="file-icon" aria-hidden="true">{ }</span><div><strong>dashboard.yml</strong><span>One folder. A new dashboard.</span></div></div>
       <span class="capture-label mono">Actual LakeDash screens / sample data</span>
+    </div>
+  </section>
+
+  <section class="authoring paper" id="build" aria-labelledby="build-title" data-sc-act="flow">
+    <div class="wrap"><div class="section-top"><div><p class="eyebrow">Agent-first, from the first prompt</p><h2 id="build-title">Ask your agent.<br>Ship a dashboard.</h2></div><p class="section-note">A dashboard is a folder in Git.<br>The framework supplies the common parts.</p></div>
+      <div class="build-layout">
+        <div class="build-story"><p class="build-lede">Describe the dashboard. Your agent designs it, builds it and proves it. Your team reviews it, and CI/CD deploys it.</p><p>LakeDash was written for coding agents from the start. <code>AGENTS.md</code> gives Claude Code, Codex, Cursor and other agents the same rules, one shared workflow and the commands that prove the work, so every agent builds the same kind of folder the same way.</p><div class="agent-names mono" aria-label="Coding agent examples"><span>Claude Code</span><span>Codex</span><span>Cursor</span><span>Your agent</span></div><a class="text-link" href="https://github.com/DoneelM/LakeDash/blob/main/docs/AUTHORING.md">Read the authoring guide <span aria-hidden="true">↗</span></a><a class="text-link" href="./features/">See every feature and how it works <span aria-hidden="true">→</span></a></div>
+        <div class="contract"><p class="contract-path mono">src / dashboards / <strong>your-dashboard /</strong></p><div class="file-choices" role="group" aria-label="Inspect dashboard files"><button data-file="manifest" aria-pressed="true" class="active">dashboard.yml</button><button data-file="queries" aria-pressed="false">sql/*.sql</button><button data-file="view" aria-pressed="false">index.html</button><button data-file="readme" aria-pressed="false">README.md</button></div><div class="file-detail" aria-live="polite" aria-atomic="true"><span id="file-kind" class="mono">THE MANIFEST</span><h3 id="file-title">Declare what the dashboard needs.</h3><p id="file-description">Its title, owner, filters, query parameters and navigation belong in a reviewable configuration file.</p><div class="contract-line"><span class="mono" id="file-note">Configuration in Git. Shared shell at runtime.</span><span aria-hidden="true">↗</span></div></div></div>
+      </div>
+      <div class="agent-flow" aria-labelledby="agent-flow-title">
+        <div class="agent-flow-head"><h3 id="agent-flow-title">From first prompt to production.</h3><p>The steps come from the repository’s own instructions. The agent does the building; people keep the review and the go-live.</p></div>
+        <ol class="agent-steps">
+          <li class="by-agent"><span class="step-who mono">Agent</span><strong>Ask</strong><span>Describe the dashboard to your agent. It reads <code>AGENTS.md</code> (through <code>CLAUDE.md</code> in Claude Code) before it writes a line.</span></li>
+          <li class="by-agent"><span class="step-who mono">Agent</span><strong>Discover</strong><span>It finds approved tables and business definitions, through Databricks Genie One MCP when it is connected.</span></li>
+          <li class="by-agent"><span class="step-who mono">Agent</span><strong>Design and build</strong><span>One folder: <code>dashboard.yml</code>, read-only SQL, and a page built from the shared kit and theme.</span></li>
+          <li class="by-agent"><span class="step-who mono">Agent</span><strong>Prove and propose</strong><span>Static checks, tests in two environments and a local run. Then a branch and a pull request from the template.</span></li>
+          <li class="by-person"><span class="step-who mono">Person</span><strong>Review</strong><span>The data team reads the page and SQL and records the review. A deployed app refuses an unreviewed page.</span></li>
+          <li class="by-ci"><span class="step-who mono">CI/CD</span><strong>Deploy</strong><span>Merges into develop, release and main deploy dev, test and prod, through GitHub Actions or Azure DevOps. Prod waits for an approval.</span></li>
+        </ol>
+        <p class="agent-flow-note">The instructions tell agents never to deploy, grant access or start apps themselves. <a href="https://github.com/DoneelM/LakeDash/blob/main/AGENTS.md">Read AGENTS.md <span aria-hidden="true">↗</span></a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/DASHBOARD_WORKFLOW.md">The shared workflow <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="access-modes dark" id="governance" aria-labelledby="access-title" data-sc-act="flow">
+    <div class="wrap">
+      <div class="section-top"><div><p class="eyebrow">Governance is part of the delivery</p><h2 id="access-title">Agents build it.<br>Your rules <em>still apply.</em></h2></div><p class="section-note">Unity Catalog decides access.<br>People decide what ships.</p></div>
+      <ul class="guardrails" aria-label="What every dashboard gets, whoever wrote it">
+        <li><span class="mono">Access</span><h3>Runs as the viewer.</h3><p>By default each query runs with the signed-in viewer’s credentials, so Unity Catalog grants, row filters and column masks apply to that person.</p></li>
+        <li><span class="mono">SQL</span><h3>Read-only, and checked.</h3><p>One <code>SELECT</code> or <code>WITH</code> per file, on allowed catalogs, with filter values bound as typed parameters. The checks refuse anything else.</p></li>
+        <li><span class="mono">Review</span><h3>Reviewed, or refused.</h3><p>A deployed app loads a page only when it matches the digest a reviewer recorded. Change the page and it needs a new review.</p></li>
+        <li><span class="mono">Go-live</span><h3>People ship it.</h3><p>The instructions tell agents never to deploy, grant access or start apps. CI deploys merged branches, and prod waits for an approval.</p></li>
+      </ul>
+      <h3 class="access-subhead">Choose who runs each query.</h3>
+      <p class="access-intro">Keep grants, row filters and column masks in Unity Catalog. LakeDash can query as the signed-in viewer or as the app’s service principal. Choose per dataset inside each dashboard.</p>
+      <div class="department-model">
+        <div><p class="access-mode-label mono">ONE PORTAL OR DEPARTMENT PORTALS</p><h3>Separate apps.<br>Shared UC governance.</h3><p>Give Sales, Marketing, Finance and Operations their own LakeDash portal, each hosting multiple dashboards. Size, deploy and operate each app independently while querying the same governed UC catalogs, views and metric definitions.</p><p>Four Medium department apps running 24/7 would cost <strong>$17,520/year</strong> in app hosting, compared with $219,000 for 50 separate Medium apps. This is a deployment option, not an automatic dashboard allocation or a capacity guarantee.</p></div>
+        <div class="department-diagram" aria-label="Sales, Marketing, Finance and Operations apps query shared governed Unity Catalog data"><div class="department-apps"><span>Sales<span>LakeDash app</span></span><span>Marketing<span>LakeDash app</span></span><span>Finance<span>LakeDash app</span></span><span>Operations<span>LakeDash app</span></span></div><div class="department-connectors" aria-hidden="true"><span>↓</span><span>↓</span><span>↓</span><span>↓</span></div><div class="uc-boundary"><span class="mono">UNITY CATALOG</span><strong>Shared data. Consistent policies.</strong><p>Grants · row filters · column masks · governed metrics</p></div><p class="department-caption">Each app has its own cache and service principal. User-mode policies follow the viewer; app-mode policies use that app’s explicitly granted identity.</p></div>
+      </div>
+      <div class="access-comparison">
+        <article><p class="access-mode-label mono">USER MODE · THE DEFAULT</p><h3>Run as the viewer.</h3><div class="identity-route" aria-label="Viewer identity passes to Unity Catalog, then results are cached per viewer"><span>Viewer</span><span aria-hidden="true">→</span><span>Unity Catalog</span><span aria-hidden="true">→</span><span>Personal cache</span></div><p>Fresh queries use the viewer’s delegated credentials. UC table and view grants, row filters and column masks are evaluated for that person, within the app’s approved scopes.</p><p>Results are cached separately for each viewer and SQL filter combination. People need their own data permissions; query history records the querying identity.</p><p class="mode-example"><strong>Example:</strong> regional sales managers see the rows and masked fields their UC policies allow, even when they open the same dashboard.</p></article>
+        <article><p class="access-mode-label mono">APP MODE · EXPLICIT OPT-IN</p><h3>Run as the app.</h3><div class="identity-route" aria-label="App service principal queries Unity Catalog, then an approved audience receives a shared cache"><span>App SP</span><span aria-hidden="true">→</span><span>Unity Catalog</span><span aria-hidden="true">→</span><span>Shared cache</span></div><p>The app’s service principal queries approved data using its own UC grants and policies. Viewers can consume that result without receiving direct table access.</p><p>One cached result can serve everyone authorised to open that dataset. Configure its audience and refresh schedule deliberately: viewer-specific UC rules are not re-applied to the shared result.</p><p class="mode-example"><strong>Example:</strong> an approved operations group sees the same curated, non-sensitive summary, preloaded in the background by the app.</p></article>
+      </div>
+      <div class="access-footnotes"><div><h3>Choose per dataset.</h3><p>A dashboard may mix user and app datasets. App-mode datasets currently take no SQL parameters and cannot be combined with Ask Genie on that dashboard. The choice lives in reviewed configuration.</p></div><div><h3>Make cache scope deliberate.</h3><p><code>cache: shared</code> is a separate opt-in, even for user-mode queries. Use it only when every permitted viewer may see the same rows. Per-viewer caching is the default.</p></div><div><h3>Respect cache lifetimes.</h3><p>UC evaluates access when a query runs. A cached result is a snapshot, so policy changes are not an immediate cache purge. Choose TTLs and invalidation procedures to match the data.</p></div></div>
+      <p class="access-source"><a href="https://learn.microsoft.com/en-us/azure/databricks/dev-tools/databricks-apps/auth">Databricks user and app authorization</a> · <a href="https://github.com/DoneelM/LakeDash/blob/main/docs/OPERATIONS.md#how-data-refreshes">LakeDash access and caching behaviour</a></p>
+    </div>
+  </section>
+
+  <section class="gallery paper" id="dashboards" aria-labelledby="gallery-title" data-sc-act="flow">
+    <div class="wrap">
+      <div class="section-top"><div><p class="eyebrow">Design freedom</p><h2 id="gallery-title">Your design.<br>Not a template.</h2></div><p class="section-note">Six actual dashboard captures.<br>Pick a view. Open it to look closer.</p></div>
+      <div class="gallery-layout">
+        <div class="gallery-index" aria-label="Choose a dashboard">
+          <button class="dashboard-choice active" data-dashboard="city-trips" aria-pressed="true"><span>City Trips</span><small>Transport</small><span aria-hidden="true">↗</span></button>
+          <button class="dashboard-choice" data-dashboard="bakery-franchises" aria-pressed="false"><span>Bakery Franchises</span><small>Operations</small><span aria-hidden="true">↗</span></button>
+          <button class="dashboard-choice" data-dashboard="travel-marketplace" aria-pressed="false"><span>Travel Marketplace</span><small>Travel</small><span aria-hidden="true">↗</span></button>
+          <button class="dashboard-choice" data-dashboard="guest-experience" aria-pressed="false"><span>Guest Experience</span><small>Hospitality</small><span aria-hidden="true">↗</span></button>
+          <button class="dashboard-choice" data-dashboard="omnichannel-retail" aria-pressed="false"><span>Omnichannel Retail</span><small>Retail</small><span aria-hidden="true">↗</span></button>
+          <button class="dashboard-choice" data-dashboard="world-weather" aria-pressed="false"><span>World Weather</span><small>Climate</small><span aria-hidden="true">↗</span></button>
+        </div>
+        <figure class="gallery-feature">
+          <a class="capture-open" id="gallery-open" href="./assets/city-trips.jpg" aria-label="Enlarge capture: City Trips dashboard"><img id="gallery-image" src="./assets/city-trips.jpg" width="1280" height="679" alt="City Trips dashboard: a headline on the January 2016 blizzard, trip KPIs with trend lines, and trips per day against a normal day" loading="lazy"><span class="enlarge-hint">Enlarge capture <span aria-hidden="true">↗</span></span></a>
+          <figcaption><div aria-live="polite" aria-atomic="true"><strong id="gallery-name">City Trips</strong><p id="gallery-description">New York taxi trips: the weekend a blizzard stopped the city, rush-hour speed, where trips go and airport runs.</p></div><span class="mono">Product screenshot</span></figcaption>
+        </figure>
+      </div>
+      <p class="gallery-footnote">Screenshots show example datasets. This gallery is a product tour; it does not query a live warehouse.</p>
+      <div class="compare" aria-labelledby="compare-title">
+        <div class="compare-head"><p class="eyebrow">Why not AI/BI dashboards?</p><h3 id="compare-title">Use both.<br>Pick per dashboard.</h3><p>Databricks AI/BI dashboards are built into the workspace: no code and nothing to host. LakeDash is for the dashboards where the design and the delivery matter as much as the numbers. Each page is HTML you control, built from the shared kit or from scratch.</p></div>
+        <div class="compare-grid">
+          <article><span class="mono">Choose AI/BI dashboards when</span><ul><li>Analysts build and change dashboards themselves, in the workspace, without code.</li><li>The built-in charts, tables and filters answer the question.</li><li>You want nothing to deploy and no app to run.</li></ul></article>
+          <article class="is-lakedash"><span class="mono">Choose LakeDash when</span><ul><li>The look matters: any layout, custom d3 charts, your brand and dark mode.</li><li>The page needs its own interactions, like clicking a franchise on the map to load its reviews.</li><li>Many dashboards should share one branded portal and its navigation.</li><li>Agents build it, people review the page and SQL in pull requests, and CI deploys it.</li><li>You’re replacing a Power BI report and need the numbers reconciled.</li></ul></article>
+        </div>
+        <p class="compare-cost">The trade-off: someone writes and reviews code, and an app runs while people use it. The costs below show what that app costs, and how sharing one keeps it small.</p>
+      </div>
+      <noscript><link rel="stylesheet" href="./noscript.css"><p>JavaScript is off. You can view each capture directly:</p><p><a href="./assets/bakery-franchises.jpg">Bakery Franchises</a> · <a href="./assets/travel-marketplace.jpg">Travel Marketplace</a> · <a href="./assets/guest-experience.jpg">Guest Experience</a> · <a href="./assets/omnichannel-retail.jpg">Omnichannel Retail</a> · <a href="./assets/world-weather.jpg">World Weather</a></p></noscript>
     </div>
   </section>
 
@@ -75,28 +150,6 @@
         <figure class="assembly-card card-city"><img src="./assets/city-trips.jpg" width="1280" height="679" alt="City Trips dashboard" loading="lazy"><figcaption>city-trips/</figcaption></figure>
       </div>
       <div class="assembly-bottom wrap"><span class="mono assembly-state">Separate folders → shared host</span><p>A common shell. Room for different stories.</p><a href="#dashboards" class="text-link">See the examples <span aria-hidden="true">↘</span></a></div>
-    </div>
-  </section>
-
-  <section class="gallery paper" id="dashboards" aria-labelledby="gallery-title" data-sc-act="flow">
-    <div class="wrap">
-      <div class="section-top"><div><p class="eyebrow">Explore the framework</p><h2 id="gallery-title">Different questions.<br>Same LakeDash.</h2></div><p class="section-note">Six actual dashboard captures.<br>Pick a view. Open it to look closer.</p></div>
-      <div class="gallery-layout">
-        <div class="gallery-index" aria-label="Choose a dashboard">
-          <button class="dashboard-choice active" data-dashboard="city-trips" aria-pressed="true"><span>City Trips</span><small>Transport</small><span aria-hidden="true">↗</span></button>
-          <button class="dashboard-choice" data-dashboard="bakery-franchises" aria-pressed="false"><span>Bakery Franchises</span><small>Operations</small><span aria-hidden="true">↗</span></button>
-          <button class="dashboard-choice" data-dashboard="travel-marketplace" aria-pressed="false"><span>Travel Marketplace</span><small>Travel</small><span aria-hidden="true">↗</span></button>
-          <button class="dashboard-choice" data-dashboard="guest-experience" aria-pressed="false"><span>Guest Experience</span><small>Hospitality</small><span aria-hidden="true">↗</span></button>
-          <button class="dashboard-choice" data-dashboard="omnichannel-retail" aria-pressed="false"><span>Omnichannel Retail</span><small>Retail</small><span aria-hidden="true">↗</span></button>
-          <button class="dashboard-choice" data-dashboard="world-weather" aria-pressed="false"><span>World Weather</span><small>Climate</small><span aria-hidden="true">↗</span></button>
-        </div>
-        <figure class="gallery-feature">
-          <a class="capture-open" id="gallery-open" href="./assets/city-trips.jpg" aria-label="Enlarge capture: City Trips dashboard"><img id="gallery-image" src="./assets/city-trips.jpg" width="1280" height="679" alt="City Trips dashboard: a headline on the January 2016 blizzard, trip KPIs with trend lines, and trips per day against a normal day" loading="lazy"><span class="enlarge-hint">Enlarge capture <span aria-hidden="true">↗</span></span></a>
-          <figcaption><div aria-live="polite" aria-atomic="true"><strong id="gallery-name">City Trips</strong><p id="gallery-description">New York taxi trips: the weekend a blizzard stopped the city, rush-hour speed, where trips go and airport runs.</p></div><span class="mono">Product screenshot</span></figcaption>
-        </figure>
-      </div>
-      <p class="gallery-footnote">Screenshots show example datasets. This gallery is a product tour; it does not query a live warehouse.</p>
-      <noscript><link rel="stylesheet" href="./noscript.css"><p>JavaScript is off. You can view each capture directly:</p><p><a href="./assets/bakery-franchises.jpg">Bakery Franchises</a> · <a href="./assets/travel-marketplace.jpg">Travel Marketplace</a> · <a href="./assets/guest-experience.jpg">Guest Experience</a> · <a href="./assets/omnichannel-retail.jpg">Omnichannel Retail</a> · <a href="./assets/world-weather.jpg">World Weather</a></p></noscript>
     </div>
   </section>
 
@@ -151,23 +204,6 @@
     </div>
   </section>
 
-  <section class="access-modes dark" id="governance" aria-labelledby="access-title" data-sc-act="flow">
-    <div class="wrap">
-      <div class="section-top"><div><p class="eyebrow">Governance is part of the delivery</p><h2 id="access-title">Choose who runs<br>each query.</h2></div><p class="section-note">Shared or department portals.<br>Explicit access and cache choices.</p></div>
-      <p class="access-intro">Keep grants, row filters and column masks in Unity Catalog. LakeDash can query as the signed-in viewer or as the app’s service principal. Choose per dataset inside each dashboard.</p>
-      <div class="department-model">
-        <div><p class="access-mode-label mono">ONE PORTAL OR DEPARTMENT PORTALS</p><h3>Separate apps.<br>Shared UC governance.</h3><p>Give Sales, Marketing, Finance and Operations their own LakeDash portal, each hosting multiple dashboards. Size, deploy and operate each app independently while querying the same governed UC catalogs, views and metric definitions.</p><p>Four Medium department apps running 24/7 would cost <strong>$17,520/year</strong> in app hosting, compared with $219,000 for 50 separate Medium apps. This is a deployment option, not an automatic dashboard allocation or a capacity guarantee.</p></div>
-        <div class="department-diagram" aria-label="Sales, Marketing, Finance and Operations apps query shared governed Unity Catalog data"><div class="department-apps"><span>Sales<span>LakeDash app</span></span><span>Marketing<span>LakeDash app</span></span><span>Finance<span>LakeDash app</span></span><span>Operations<span>LakeDash app</span></span></div><div class="department-connectors" aria-hidden="true"><span>↓</span><span>↓</span><span>↓</span><span>↓</span></div><div class="uc-boundary"><span class="mono">UNITY CATALOG</span><strong>Shared data. Consistent policies.</strong><p>Grants · row filters · column masks · governed metrics</p></div><p class="department-caption">Each app has its own cache and service principal. User-mode policies follow the viewer; app-mode policies use that app’s explicitly granted identity.</p></div>
-      </div>
-      <div class="access-comparison">
-        <article><p class="access-mode-label mono">USER MODE · THE DEFAULT</p><h3>Run as the viewer.</h3><div class="identity-route" aria-label="Viewer identity passes to Unity Catalog, then results are cached per viewer"><span>Viewer</span><span aria-hidden="true">→</span><span>Unity Catalog</span><span aria-hidden="true">→</span><span>Personal cache</span></div><p>Fresh queries use the viewer’s delegated credentials. UC table and view grants, row filters and column masks are evaluated for that person, within the app’s approved scopes.</p><p>Results are cached separately for each viewer and SQL filter combination. People need their own data permissions; query history records the querying identity.</p><p class="mode-example"><strong>Example:</strong> regional sales managers see the rows and masked fields their UC policies allow, even when they open the same dashboard.</p></article>
-        <article><p class="access-mode-label mono">APP MODE · EXPLICIT OPT-IN</p><h3>Run as the app.</h3><div class="identity-route" aria-label="App service principal queries Unity Catalog, then an approved audience receives a shared cache"><span>App SP</span><span aria-hidden="true">→</span><span>Unity Catalog</span><span aria-hidden="true">→</span><span>Shared cache</span></div><p>The app’s service principal queries approved data using its own UC grants and policies. Viewers can consume that result without receiving direct table access.</p><p>One cached result can serve everyone authorised to open that dataset. Configure its audience and refresh schedule deliberately: viewer-specific UC rules are not re-applied to the shared result.</p><p class="mode-example"><strong>Example:</strong> an approved operations group sees the same curated, non-sensitive summary, preloaded in the background by the app.</p></article>
-      </div>
-      <div class="access-footnotes"><div><h3>Choose per dataset.</h3><p>A dashboard may mix user and app datasets. App-mode datasets currently take no SQL parameters and cannot be combined with Ask Genie on that dashboard. The choice lives in reviewed configuration.</p></div><div><h3>Make cache scope deliberate.</h3><p><code>cache: shared</code> is a separate opt-in, even for user-mode queries. Use it only when every permitted viewer may see the same rows. Per-viewer caching is the default.</p></div><div><h3>Respect cache lifetimes.</h3><p>UC evaluates access when a query runs. A cached result is a snapshot, so policy changes are not an immediate cache purge. Choose TTLs and invalidation procedures to match the data.</p></div></div>
-      <p class="access-source"><a href="https://learn.microsoft.com/en-us/azure/databricks/dev-tools/databricks-apps/auth">Databricks user and app authorization</a> · <a href="https://github.com/DoneelM/LakeDash/blob/main/docs/OPERATIONS.md#how-data-refreshes">LakeDash access and caching behaviour</a></p>
-    </div>
-  </section>
-
   <section class="details dark" aria-labelledby="details-title" data-sc-act="flow">
     <div class="wrap"><p class="eyebrow">The details that make it usable</p><h2 id="details-title">A dashboard should<br>tell you what you’re looking at.</h2>
       <div class="proof-grid">
@@ -178,23 +214,12 @@
     </div>
   </section>
 
-  <section class="authoring paper" id="build" aria-labelledby="build-title" data-sc-act="flow">
-    <div class="wrap"><div class="section-top"><div><p class="eyebrow">Agent-first, from the first prompt</p><h2 id="build-title">Ask your agent.<br>Ship a dashboard.</h2></div><p class="section-note">A dashboard is a folder in Git.<br>The framework supplies the common parts.</p></div>
-      <div class="build-layout">
-        <div class="build-story"><p class="build-lede">Describe the dashboard. Your agent designs it, builds it and proves it. Your team reviews it, and CI/CD deploys it.</p><p>LakeDash was written for coding agents from the start. <code>AGENTS.md</code> gives Claude Code, Codex, Cursor and other agents the same rules, one shared workflow and the commands that prove the work, so every agent builds the same kind of folder the same way.</p><div class="agent-names mono" aria-label="Coding agent examples"><span>Claude Code</span><span>Codex</span><span>Cursor</span><span>Your agent</span></div><a class="text-link" href="https://github.com/DoneelM/LakeDash/blob/main/docs/AUTHORING.md">Read the authoring guide <span aria-hidden="true">↗</span></a><a class="text-link" href="./features/">See every feature and how it works <span aria-hidden="true">→</span></a></div>
-        <div class="contract"><p class="contract-path mono">src / dashboards / <strong>your-dashboard /</strong></p><div class="file-choices" role="group" aria-label="Inspect dashboard files"><button data-file="manifest" aria-pressed="true" class="active">dashboard.yml</button><button data-file="queries" aria-pressed="false">sql/*.sql</button><button data-file="view" aria-pressed="false">index.html</button><button data-file="readme" aria-pressed="false">README.md</button></div><div class="file-detail" aria-live="polite" aria-atomic="true"><span id="file-kind" class="mono">THE MANIFEST</span><h3 id="file-title">Declare what the dashboard needs.</h3><p id="file-description">Its title, owner, filters, query parameters and navigation belong in a reviewable configuration file.</p><div class="contract-line"><span class="mono" id="file-note">Configuration in Git. Shared shell at runtime.</span><span aria-hidden="true">↗</span></div></div></div>
-      </div>
-      <div class="agent-flow" aria-labelledby="agent-flow-title">
-        <div class="agent-flow-head"><h3 id="agent-flow-title">From first prompt to production.</h3><p>The steps come from the repository’s own instructions. The agent does the building; people keep the review and the go-live.</p></div>
-        <ol class="agent-steps">
-          <li class="by-agent"><span class="step-who mono">Agent</span><strong>Ask</strong><span>Describe the dashboard to your agent. It reads <code>AGENTS.md</code> (through <code>CLAUDE.md</code> in Claude Code) before it writes a line.</span></li>
-          <li class="by-agent"><span class="step-who mono">Agent</span><strong>Discover</strong><span>It finds approved tables and business definitions, through Databricks Genie One MCP when it is connected.</span></li>
-          <li class="by-agent"><span class="step-who mono">Agent</span><strong>Design and build</strong><span>One folder: <code>dashboard.yml</code>, read-only SQL, and a page built from the shared kit and theme.</span></li>
-          <li class="by-agent"><span class="step-who mono">Agent</span><strong>Prove and propose</strong><span>Static checks, tests in two environments and a local run. Then a branch and a pull request from the template.</span></li>
-          <li class="by-person"><span class="step-who mono">Person</span><strong>Review</strong><span>The data team reads the page and SQL and records the review. A deployed app refuses an unreviewed page.</span></li>
-          <li class="by-ci"><span class="step-who mono">CI/CD</span><strong>Deploy</strong><span>Merges into develop, release and main deploy dev, test and prod, through GitHub Actions or Azure DevOps. Prod waits for an approval.</span></li>
-        </ol>
-        <p class="agent-flow-note">The instructions tell agents never to deploy, grant access or start apps themselves. <a href="https://github.com/DoneelM/LakeDash/blob/main/AGENTS.md">Read AGENTS.md <span aria-hidden="true">↗</span></a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/DASHBOARD_WORKFLOW.md">The shared workflow <span aria-hidden="true">↗</span></a></p>
+  <section class="get-started paper" id="get-started" aria-labelledby="start-title" data-sc-act="flow">
+    <div class="wrap"><div class="section-top"><div><p class="eyebrow">Getting in</p><h2 id="start-title">Start from what<br>you already have.</h2></div><p class="section-note">A Power BI report. A Claude artifact.<br>Or the samples, on Free Edition.</p></div>
+      <div class="governance start-paths">
+        <div><span class="mono">From Power BI</span><h3>Rebuild it. Prove the numbers.</h3><p>A helper lists a Power BI Project’s (PBIP) measures, relationships, security roles and visuals without changing it. The <code>migrate-power-bi</code> skill guides your agent to rebuild it as a dashboard folder: each measure rewritten as SQL, and the numbers reconciled with the original in the dashboard’s README.</p><a class="text-link" href="https://github.com/DoneelM/LakeDash/blob/main/docs/MIGRATION.md">Migration guide <span aria-hidden="true">↗</span></a></div>
+        <div><span class="mono">From a Claude artifact</span><h3>Keep the page. Connect the data.</h3><p>A business user builds a dashboard as a Claude artifact and shares the link. The <code>import-claude-dashboard</code> skill brings the page in unchanged, as a draft. The data team writes the SQL and reconciles it against the artifact’s own data before review.</p><a class="text-link" href="./features/how-it-works/#claude-artifacts">How importing works <span aria-hidden="true">→</span></a></div>
+        <div><span class="mono">Try it free</span><h3>Run the samples on Free Edition.</h3><p>Seven sample dashboards read only the built-in <code>samples</code> catalog. Databricks Free Edition has a serverless starter warehouse, Databricks Apps and <code>samples</code>, so the quickstart takes about 10 minutes.</p><a class="text-link" href="https://github.com/DoneelM/LakeDash#quickstart-about-10-minutes">The quickstart <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="architecture"><div class="architecture-heading"><p class="eyebrow">From Power BI to the lakehouse</p><h3>Keep the business meaning.<br>Rethink the delivery.</h3><p>The migration pattern behind the pilot. Semantic definitions need review and reconciliation; this is not an automatic Power BI converter.</p></div><div class="architecture-flow" aria-label="Power BI migration architecture"><div class="flow-node">Power BI project in Git</div><div class="flow-arrow" aria-hidden="true">↓</div><div class="flow-node accented">Agent-assisted migration</div><div class="flow-arrow" aria-hidden="true">↓</div><div class="flow-branches"><div class="flow-node">Reviewed UC<br>metric views</div><div class="flow-node">LakeDash<br>dashboard folders</div><div class="flow-node">Curated<br>Genie Agents</div></div><div class="flow-arrow" aria-hidden="true">↓</div><div class="flow-node final-node"><img src="./assets/logo.svg" width="24" height="24" alt="">LakeDash app per team and environment</div><p class="flow-note">Reviewed metrics can serve both dashboards and curated agents.</p></div></div>
       <div class="governance authoring-genie"><div><span class="mono">At authoring time</span><h3>Discover with Genie One.</h3><p>Databricks Genie One MCP can help authors find data, understand definitions and develop SQL. Business users can collaborate with a coding agent too.</p></div><div><span class="mono">For in-app questions</span><h3>Curate the conversation.</h3><p>Optional Ask Genie uses curated Genie Agents with user authorization. This runtime experience is separate from Genie One MCP used during authoring.</p></div></div>
