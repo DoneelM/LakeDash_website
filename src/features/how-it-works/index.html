@@ -57,6 +57,7 @@
       <a href="#viewer-auth">Queries as the viewer</a>
       <a href="#access-layers">Access in four layers</a>
       <a href="#safe-sql">Safe SQL</a>
+      <a href="#actions">Row actions</a>
       <a href="#csp">Content-Security-Policy</a>
       <p class="mono">Serve data</p>
       <a href="#caching">Caching</a>
@@ -77,7 +78,7 @@
         <h2 id="one-app-title">One app, many dashboards</h2>
         <p class="tech-summary">One FastAPI process per environment, running as a Databricks App, serves every dashboard folder it finds.</p>
         <h3>How it works</h3>
-        <p>At start-up the app reads every <code>dashboard.yml</code> and SQL file under <code>src/dashboards/</code> from disk and validates them. Each valid folder becomes <code>/d/&lt;slug&gt;</code>, listed in a left navigation grouped by section (with optional <a href="#nav-groups">sub-menus</a>) and on a home page of tiles. People only see the dashboards they may open. A folder that fails validation is left out of the navigation and reported by the health endpoint; the other dashboards keep working. There is no database: query results live in an in-memory cache.</p>
+        <p>At start-up the app reads every <code>dashboard.yml</code> and SQL file under <code>src/dashboards/</code> from disk and validates them. Each valid folder becomes <code>/d/&lt;slug&gt;</code>, listed in a left navigation grouped by section (with optional <a href="#nav-groups">sub-menus</a>) and on a home page of tiles. People only see the dashboards they may open. A folder that fails validation is left out of the navigation and reported by the health endpoint; the other dashboards keep working. Query results live in an in-memory cache; the only database is the optional Lakebase store for <a href="#actions">row actions</a>.</p>
         <figure class="dg">
           <div class="dg-flow"><div class="dg-node is-actor"><strong>Viewer</strong><span>browser, signed in with workspace SSO</span></div><div class="dg-arrow"></div><div class="dg-node is-app"><strong>LakeDash app</strong><span>one per environment · checks groups · serves /d/&lt;slug&gt;</span></div><div class="dg-arrow"></div><div class="dg-fan"><div class="dg-fan-row"><span class="dg-label">viewer token</span><div class="dg-node is-data"><strong>SQL warehouse</strong><span>dataset queries, with UC grants, filters and masks</span></div></div><div class="dg-fan-row"><span class="dg-label">viewer token</span><div class="dg-node is-data"><strong>Genie space</strong><span>Ask Genie questions</span></div></div><div class="dg-fan-row"><span class="dg-label is-sp">app identity</span><div class="dg-node is-sp"><strong>App-identity work</strong><span>freshness metadata, auth: app datasets, warming</span></div></div></div></div>
           <figcaption>One request path for every dashboard. Calls run with the viewer’s own token, except the app-identity work in the last row.</figcaption>
@@ -267,7 +268,7 @@ python scripts/pbip_summary.py &lt;path to .pbip or folder&gt;   # --json for JS
 
       <section class="tech" id="samples" aria-labelledby="samples-title">
         <div class="tech-head"><p class="eyebrow">Build</p><span class="status status-built">Built in</span></div>
-        <h2 id="samples-title">Seven sample dashboards</h2>
+        <h2 id="samples-title">Eight sample dashboards</h2>
         <p class="tech-summary">Each reads only the built-in <code>samples</code> catalog, so LakeDash runs in most Unity Catalog workspaces on day one.</p>
         <h3>How it works</h3>
         <div class="tech-table-wrap" role="region" aria-label="Sample dashboards and the data they read" tabindex="0"><table class="tech-table"><thead><tr><th scope="col">Sample</th><th scope="col">Reads</th><th scope="col">Shows</th></tr></thead><tbody>
@@ -275,6 +276,7 @@ python scripts/pbip_summary.py &lt;path to .pbip or folder&gt;   # --json for JS
           <tr><th scope="row">Bakery Franchises</th><td><code>samples.bakehouse</code></td><td>Franchise sales, products and reviews on a map</td></tr>
           <tr><th scope="row">Travel Operations</th><td><code>samples.wanderbricks</code></td><td>Overview, saved destinations, property drill-down, guest experience, TV view</td></tr>
           <tr><th scope="row">Travel Marketplace</th><td><code>samples.wanderbricks</code></td><td>Bookings and seasonality across 42 destinations, down to each property</td></tr>
+          <tr><th scope="row">Support Worklist</th><td><code>samples.wanderbricks</code></td><td>Support chats that ended unhappy, to take, resolve and note. Its <a href="#actions">actions</a> need Lakebase; without it the list is read-only</td></tr>
           <tr><th scope="row">Guest Experience</th><td><code>samples.wanderbricks</code></td><td>Reviews and support chats: ratings, topics, agents</td></tr>
           <tr><th scope="row">Omnichannel Retail</th><td><code>samples.tpcds_sf1</code></td><td>Store, catalog and web sales, holiday peak, returns</td></tr>
           <tr><th scope="row">World Weather</th><td><code>samples.accuweather</code></td><td>Observed weather and a 15-day forecast for 50 cities</td></tr>
@@ -377,6 +379,48 @@ python scripts/check.py --env dev --profile &lt;profile&gt; --warehouse &lt;id&g
           <li>Parameters are bound with their type, so a value can’t change the query, but any value of that type is accepted.</li>
         </ul>
         <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/AUTHORING.md#3-sql-rules">AUTHORING.md: SQL rules ↗</a><a class="tech-back" href="../#card-safe-sql">← Back to the card</a></p>
+      </section>
+
+      <section class="tech" id="actions" aria-labelledby="actions-title">
+        <div class="tech-head"><p class="eyebrow">Govern</p><span class="status status-progress">In progress</span><span class="status status-optin">Opt-in</span></div>
+        <h2 id="actions-title">Act on rows, not just read them</h2>
+        <p class="tech-summary">Status, owner and notes per row, saved in Lakebase Postgres. Unity Catalog is only ever read.</p>
+        <h3>How it works</h3>
+        <p>An <code>actions:</code> block in <code>dashboard.yml</code> names one dataset and its key column, the statuses (the first is where every row starts), who may act (<code>groups</code>) and up to eight buttons. A button can set the status, take or clear ownership, and take a note that is optional, required or not allowed. Nothing else can be written: no SQL, no free-form fields, no new tables. The block is reviewed with the rest of the dashboard.</p>
+        <p>The app writes as its service principal to a <code>lakedash</code> schema in Lakebase: the current state of each row, and a log of every press that is never updated. It records the person from their verified sign-in, never from the request. Every read of saved state, every press and every history request is checked against the viewer’s own result for that dataset, so a Unity Catalog row filter or a dataset group also decides which rows they can act on. Each press carries the version the page saw. If someone else changed the row first, the press is refused and the page shows the latest state instead of overwriting it. Refresh reloads the saved statuses as well as the data.</p>
+        <figure class="dg">
+          <div class="dg-flow"><div class="dg-node is-actor"><strong>Viewer presses</strong><span>a button on a row, with an optional note</span></div><div class="dg-arrow"></div><div class="dg-node is-app"><strong>Portal checks</strong><span>sign-in, <code>groups</code>, the row is in their own result, the version they saw</span></div><div class="dg-arrow"><span>app service principal</span></div><div class="dg-node is-data"><strong>Lakebase</strong><span>new state and a log entry, in one transaction</span></div><div class="dg-arrow"></div><div class="dg-node is-go"><strong>Page updates</strong><span>status, owner, note and history</span></div></div>
+          <figcaption>The row check reuses the access-checked query the page already shows. Lakebase is the only place LakeDash writes.</figcaption>
+        </figure>
+        <figure class="tech-capture is-wide">
+          <a href="../../assets/support-worklist.jpg"><img src="../../assets/support-worklist.jpg" width="1600" height="990" loading="lazy" alt="The Support Worklist sample: tiles for chats in the list, new, in progress and closed; a table of support chats with a status and owner for each; and, beside it, one chat that is in progress and owned by the viewer, with the guest’s message, the note “Called the guest. Waiting on the host to confirm the refund.”, the buttons Take it, Resolved, No action needed, Reopen and Add note, and its history."></a>
+          <figcaption>Captured from the Support Worklist sample with live sample data, in a local run where Postgres stands in for Lakebase. Two people pressed real buttons; the open chat shows its note and its history.</figcaption>
+        </figure>
+        <h3>Set it up</h3>
+        <pre class="tech-code" tabindex="0"><code>actions:
+  dataset: unhappy
+  key: ticket_id
+  statuses: [new, in_progress, resolved, no_action]   # every row starts as new
+  groups: [support-team]                              # who may press buttons
+  buttons:
+    take:    {label: Take it, status: in_progress, owner: me}
+    resolve: {label: Resolved, status: resolved, note: required}
+    reopen:  {label: Reopen, status: new, owner: clear}
+
+// in index.html
+kit.actions(panel, row.ticket_id);           // status, owner, note, buttons and history
+dash.actions.item(row.ticket_id).status;     // for tiles, filters and tables</code></pre>
+        <p>Per environment: one Lakebase project with a branch for each environment, because each app runs as its own service principal; <strong>Can manage</strong> on the project for whoever deploys; and the GitHub environment variable <code>LAKEBASE_BRANCH</code>. The deploy attaches the database to the app, so nothing workspace-specific is committed. Without it, the dashboards still load, with their buttons switched off.</p>
+        <h3>Limits</h3>
+        <ul class="tech-limits">
+          <li>In progress: verified on a dev deployment so far.</li>
+          <li>The app decides who may act, not Postgres. Its service principal can write any row in the schema, and anyone with direct Lakebase access, such as workspace admins or the project owner, can read or change the tables.</li>
+          <li>Notes are visible to everyone who can see the row, including in its history, and Unity Catalog masks don’t apply to them. Don’t ask people to write sensitive data in them.</li>
+          <li>Keys must be stable: saved state follows the key value.</li>
+          <li>A fixed shape: status, owner and note. No forms, no undo or delete; Reopen is the way back, and the log keeps every press.</li>
+          <li>Lakebase compute is billed separately while it runs, and can suspend when idle.</li>
+        </ul>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0026-dashboard-actions-in-lakebase.md">Decision 0026 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/AUTHORING.md#actions-optional-status-owner-and-notes-per-row">AUTHORING: actions ↗</a><a class="tech-back" href="../#card-actions">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="csp" aria-labelledby="csp-title">
