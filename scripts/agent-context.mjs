@@ -30,6 +30,12 @@ License: Apache 2.0
 - The freshness panel shows the underlying source tables, cache timing and known source changes. This signal can help users decide whether to rerun a query.
 - Databricks Genie One MCP can help authors find approved data. In-app Ask Genie is an optional feature backed by a configured Genie Agent and uses viewer authorization: a button at the bottom right opens a side panel, and the dashboard's filters go with each question.
 
+## LakeDash or Databricks AI/BI dashboards
+
+- Choose AI/BI dashboards when analysts build and change dashboards themselves in the workspace without code, the built-in charts, tables and filters answer the question, and you want nothing to deploy and no app to run.
+- Choose LakeDash when the design matters (any layout, custom d3 charts, your brand and dark mode), the page needs its own interactions, many dashboards should share one branded portal, agents build and people review the page and SQL in pull requests, or a Power BI report is being replaced with reconciled numbers.
+- The trade-off: someone writes and reviews code, and a Databricks App runs while people use it. Both can query the same Unity Catalog data.
+
 ## Worked cost example
 
 The project began when a Fabric capacity upgrade from F128 to F256 was needed and the reporting source data was already in Databricks. Hosting each report in its own Databricks App would add an app cost for every report.

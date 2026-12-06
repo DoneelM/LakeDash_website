@@ -3989,3 +3989,120 @@ h1, h2, h3 {
   .agent-steps { grid-template-columns:1fr; gap:10px }
   .agent-flow-note a { display:inline-block; margin:6px 14px 0 0 }
 }
+/* Home order: promise, agent flow, guardrails, design freedom and AI/BI, costs, details, getting in. */
+.guardrails {
+  list-style:none;
+  padding:0;
+  margin:0 0 70px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px
+}
+.guardrails li {
+  padding:20px 20px 22px;
+  border:1px solid #26313d;
+  border-top:3px solid #00f2fe;
+  border-radius:8px;
+  background:#0e121a
+}
+.guardrails .mono {
+  font-size:9px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#6edce3
+}
+.guardrails h3 {
+  font-size:21px;
+  margin-top:12px
+}
+.guardrails p {
+  font-size:12px;
+  line-height:1.75;
+  color:#9ba9b7;
+  margin-top:12px
+}
+.guardrails code { color:#93e8ed; font-size:11px }
+.access-subhead {
+  font-size:clamp(27px,3vw,40px);
+  border-top:1px solid #26313d;
+  padding-top:50px;
+  margin-bottom:18px
+}
+.compare {
+  border-top:1px solid #26313d;
+  margin-top:70px;
+  padding-top:50px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);
+  gap:30px 70px
+}
+.compare-head .eyebrow { font-size:10px }
+.compare-head h3 {
+  font-size:clamp(27px,3vw,40px);
+  margin-bottom:20px
+}
+.compare-head p:last-child {
+  font-size:13px;
+  line-height:1.8;
+  color:#9ba9b7;
+  max-width:420px
+}
+.compare-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);
+  gap:16px;
+  align-items:start
+}
+.compare-grid article {
+  border:1px solid #26313d;
+  border-radius:8px;
+  background:#0e121a;
+  padding:22px 22px 24px
+}
+.compare-grid article.is-lakedash { border-top:3px solid #00f2fe }
+.compare-grid .mono {
+  font-size:9px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#9ba9b7
+}
+.compare-grid .is-lakedash .mono { color:#6edce3 }
+.compare-grid ul {
+  margin:14px 0 0;
+  padding-left:18px;
+  display:grid;
+  gap:10px
+}
+.compare-grid li {
+  font-size:13px;
+  line-height:1.65;
+  color:#c9d3dc
+}
+.compare-grid li::marker { color:#5dbfc8 }
+.compare-cost {
+  grid-column:2;
+  font-size:12px;
+  line-height:1.75;
+  color:#9ba9b7;
+  max-width:640px
+}
+.get-started { padding-block:95px; border-top:1px solid #26313d }
+.start-paths { margin-top:0 }
+.start-paths code { color:#93e8ed; font-size:11px }
+.start-paths .text-link { margin-top:18px }
+@media (max-width: 1100px) {
+  .guardrails { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .compare { grid-template-columns:1fr }
+  .compare-cost { grid-column:auto }
+}
+@media (max-width: 760px) {
+  .guardrails { grid-template-columns:1fr; gap:10px; margin-bottom:48px }
+  .access-subhead { padding-top:34px; font-size:26px }
+  .compare { margin-top:48px; padding-top:34px }
+  .compare-grid { grid-template-columns:1fr }
+  .get-started { padding-block:70px }
+}
+/* "Agent-built dashboards." is longer than the old headline; keep it clear of the hero screenshots. */
+@media (min-width: 761px) {
+  .hero h1 { font-size:clamp(44px,4.2vw,66px) }
+}
