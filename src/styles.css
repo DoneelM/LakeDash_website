@@ -4106,3 +4106,8 @@ h1, h2, h3 {
 @media (min-width: 761px) {
   .hero h1 { font-size:clamp(44px,4.2vw,66px) }
 }
+/* Gallery captures keep their bottom-right corner clear: that's where a dashboard's Ask Genie button sits. */
+.capture-open .enlarge-hint { right:auto; left:14px }
+@media (max-width: 760px) {
+  .capture-open .enlarge-hint { left:10px }
+}
