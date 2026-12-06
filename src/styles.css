@@ -4102,9 +4102,9 @@ h1, h2, h3 {
   .compare-grid { grid-template-columns:1fr }
   .get-started { padding-block:70px }
 }
-/* "Agent-built dashboards." is longer than the old headline; keep it clear of the hero screenshots. */
+/* "Governed by Unity Catalog." is the longest headline line; keep it clear of the hero screenshots. */
 @media (min-width: 761px) {
-  .hero h1 { font-size:clamp(44px,4.2vw,66px) }
+  .hero h1 { font-size:clamp(42px,3.85vw,58px) }
 }
 /* Gallery captures keep their bottom-right corner clear: that's where a dashboard's Ask Genie button sits. */
 .capture-open .enlarge-hint { right:auto; left:14px }
