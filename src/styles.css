@@ -3885,3 +3885,107 @@ h1, h2, h3 {
   .genie-proof { grid-template-columns:1fr; gap:24px; padding-top:34px }
   .genie-proof .proof-image { max-width:none; margin-inline:0 }
 }
+
+/* Agent-first step rail in the build section: who does each step, from first prompt to production. */
+.agent-flow {
+  margin-top:70px;
+  border-top:1px solid #26313d;
+  padding-top:44px
+}
+.agent-flow-head {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  gap:40px;
+  align-items:end
+}
+.agent-flow-head h3 {
+  font-size:30px;
+  line-height:1.1
+}
+.agent-flow-head p {
+  font-size:13px;
+  line-height:1.7;
+  color:#9ba9b7;
+  max-width:460px
+}
+.agent-steps {
+  list-style:none;
+  padding:0;
+  margin:30px 0 0;
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:12px;
+  counter-reset:agent-step
+}
+.agent-steps li {
+  counter-increment:agent-step;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:16px 16px 18px;
+  border:1px solid #26313d;
+  border-top:3px solid #00f2fe;
+  border-radius:8px;
+  background:#0e121a
+}
+.agent-steps li.by-person { border-top-color:#f0f4f8 }
+.agent-steps li.by-ci { border-top-color:#7c86ff }
+.agent-steps strong {
+  font-size:15px;
+  color:#f0f4f8;
+  letter-spacing:-.02em
+}
+.agent-steps strong::before {
+  content:counter(agent-step) ". ";
+  color:#9ba9b7;
+  font-weight:500
+}
+.agent-steps li > span:last-child {
+  font-size:12px;
+  line-height:1.6;
+  color:#9ba9b7
+}
+.agent-steps code { font-size:11px }
+.step-who {
+  font-size:9px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#00f2fe
+}
+.by-person .step-who { color:#f0f4f8 }
+.by-ci .step-who { color:#a3aaff }
+.agent-flow-note {
+  margin-top:20px;
+  font-size:12px;
+  line-height:1.7;
+  color:#9ba9b7
+}
+.agent-flow-note a { margin-left:14px; white-space:nowrap }
+/* The real Ask Genie button, shown at its own size in the Genie card. */
+.genie-button {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-top:18px
+}
+.genie-button img {
+  width:156px;
+  height:auto;
+  flex:none;
+  border-radius:3px
+}
+.proof-copy p.genie-button span {
+  font-size:12px;
+  line-height:1.5;
+  color:#9ba9b7
+}
+@media (max-width: 1100px) {
+  .agent-steps { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media (max-width: 760px) {
+  .agent-flow { margin-top:48px; padding-top:34px }
+  .agent-flow-head { grid-template-columns:1fr; gap:12px }
+  .agent-flow-head h3 { font-size:24px }
+  .agent-steps { grid-template-columns:1fr; gap:10px }
+  .agent-flow-note a { display:inline-block; margin:6px 14px 0 0 }
+}
