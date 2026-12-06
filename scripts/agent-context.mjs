@@ -29,6 +29,7 @@ License: Apache 2.0
 - A dataset can opt into app authorization. Unity Catalog applies the app service principal's grants and policies, and approved viewers may share the cached result. Viewer-specific policies do not govern the shared result. Use shared caching only when the permitted audience can see the same data.
 - The freshness panel shows the underlying source tables, cache timing and known source changes. This signal can help users decide whether to rerun a query.
 - Databricks Genie One MCP can help authors find approved data. In-app Ask Genie is an optional feature backed by a configured Genie Agent and uses viewer authorization: a button at the bottom right opens a side panel, and the dashboard's filters go with each question.
+- Dashboard actions are optional and in progress (decision 0026): an actions: block lets people set a status, owner and note per row. The app writes them to Lakebase (Postgres) as its service principal, records the person from their sign-in, and checks every action against the viewer's own query result. Unity Catalog is only ever read.
 
 ## LakeDash or Databricks AI/BI dashboards
 
