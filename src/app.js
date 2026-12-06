@@ -4,7 +4,7 @@
   const $$ = (selector) => [...document.querySelectorAll(selector)];
   const dashboards = {
     'city-trips': ['City Trips', 'New York taxi trips: the weekend a blizzard stopped the city, rush-hour speed, where trips go and airport runs.'],
-    'bakery-franchises': ['Bakery Franchises', 'Compare bakery franchise performance and explore the shape of the business.'],
+    'bakery-franchises': ['Bakery Franchises', 'Franchise sales, products and customer reviews on a map, with Ask Genie for questions about what’s on screen.'],
     'travel-marketplace': ['Travel Marketplace', 'Explore booking performance, destinations and travel marketplace trends.'],
     'guest-experience': ['Guest Experience', 'See the guest experience through service, feedback and hospitality measures.'],
     'omnichannel-retail': ['Omnichannel Retail', 'Bring retail channels, sales and customer journeys into one report.'],
