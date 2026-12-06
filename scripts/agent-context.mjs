@@ -47,7 +47,7 @@ Azure Australia East public list-price snapshot, ${verifiedDate} (NZ date). Amou
 | F128 to F256 (additional capacity cost) | ${fabricChange(128, 256, 'payg')} | ${fabricChange(128, 256, 'reserved')} |
 | F128 to F64 (potential capacity savings) | ${fabricChange(128, 64, 'payg')} | ${fabricChange(128, 64, 'reserved')} |
 
-F64 remains under evaluation. Verify that the remaining Fabric workload fits before counting the savings.
+The pilot has since moved its most capacity-hungry Power BI dataset to LakeDash, and most new reports now start there. That puts F64 within reach, but the capacity has not been reduced yet. Verify that the remaining Fabric workload fits before counting the savings.
 
 | ${dashboards}-dashboard hosting scenario | 24/7 | Weekdays 08:00–18:00 |
 | --- | ---: | ---: |

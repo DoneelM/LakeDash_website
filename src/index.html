@@ -136,7 +136,7 @@
   <section class="origin dark" id="approach" aria-labelledby="origin-title" data-sc-act="flow">
     <div class="wrap origin-grid">
       <div><p class="eyebrow">The reason it exists</p><h2 id="origin-title">The data was already<br>in Databricks.</h2></div>
-      <div class="origin-copy"><p>Our Fabric capacity step was F128 to F256. It was expensive. I started looking for another way to deliver the reports I used to build in Power BI.</p><p class="attribution">Doneel Maran · LakeDash creator &amp; data team practitioner</p><p class="quiet">One app per report would create its own overhead. So I built a shared framework: many dashboard folders, one app per team and environment. We’re now evaluating whether moving reports could let us run on F64.</p></div>
+      <div class="origin-copy"><p>Our Fabric capacity step was F128 to F256. It was expensive. I started looking for another way to deliver the reports I used to build in Power BI.</p><p class="attribution">Doneel Maran · LakeDash creator &amp; data team practitioner</p><p class="quiet">One app per report would create its own overhead. So I built a shared framework: many dashboard folders, one app per team and environment. We’ve since merged an existing Databricks app into it and moved two Claude dashboards and four Power BI reports onto it, including the dataset that used the most Fabric capacity. Most new reports now start on LakeDash. That puts F64 within reach; we haven’t downsized yet.</p></div>
     </div>
   </section>
 
@@ -156,7 +156,7 @@
   <section class="costs paper" id="costs" aria-labelledby="cost-title" data-sc-act="flow">
     <div class="wrap">
       <div class="section-top"><div><p class="eyebrow">The economics behind the pilot</p><h2 id="cost-title">The capacity step<br>that started it.</h2></div><p class="section-note">Azure Australia East · USD before tax<br>24/7 · 8,760 hours per year<br>Public list prices checked 26 Nov 2026</p></div>
-      <p class="cost-intro">F128 to F256 was the capacity question. F64 is now a possibility we’re evaluating. Here is what those choices mean at public list prices, before any negotiated discounts.</p>
+      <p class="cost-intro">F128 to F256 was the capacity question. Moving our heaviest dataset put F64 within reach, though we haven’t downsized yet. Here is what those choices mean at public list prices, before any negotiated discounts.</p>
       <p class="cost-baseline"><strong>The warehouse is already part of the picture.</strong> In this scenario, Databricks data and warehouse spend already supported the Fabric reports. We hold that common baseline constant and compare the costs that change: Fabric capacity and app hosting.</p>
       <div class="fabric-comparison" role="region" aria-label="Annual Fabric capacity cost comparison" tabindex="0">
         <table class="fabric-table">
