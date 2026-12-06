@@ -1,25 +1,30 @@
 {
   "repository": "DoneelM/LakeDash",
   "ref": "main",
-  "commit": "1ecc09ebcf98c024dd53ec1a78fcdb763793af35",
+  "commit": "dd40eeb223b2bb67b9ebe023ef905fe33e475b85",
   "records": {
     "0001-one-app-one-folder-per-dashboard.md": "9bc1fae65b1ffdf2b55572b5c53f83b684a86254",
     "0002-queries-run-as-the-viewer.md": "c28c6e6043be9e8149cf156d3d7e3accf34d5823",
     "0003-caching-and-warming.md": "fbafbc7a1595fc2390a3e45135d9c07d393e1f4e",
     "0004-promotion-same-branch-to-each-environment.md": "9f1420bb9456187953edee0cb2803b20158222a2",
     "0005-stop-apps-after-deploy-and-at-6pm.md": "d49bc6d35946c783dd84f0d0a52aa2f72c78cff3",
-    "0006-ask-genie-as-the-viewer.md": "aa0f7a66b0dcf47d797fcebdf1bec6ef189d8209",
+    "0006-ask-genie-as-the-viewer.md": "36fec63fdf66d5c215616168e0533a3e7845d889",
     "0009-data-freshness-label.md": "49edd45026d7b2e3463dea9a91c4e2248c0880f7",
     "0010-local-overrides-for-workspace-details.md": "b3b65537a234fef1c22cff2818e222c115e025b4",
-    "0011-claude-dashboard-artifacts.md": "534b083a2d5a41a0cd349eb0b1209ce9c3afd6b0",
+    "0011-claude-dashboard-artifacts.md": "d0b1141a3d452b2bb7a2d6a68eb168f57448533a",
     "0012-agent-independent-dashboard-authoring.md": "4a8199f7900f045f35b5a2d4a303debfd3d0236a",
     "0013-platform-reliability.md": "7a9ae263902f87fe4a73533d9403b7fc5dfec4eb",
     "0014-travel-operations-showcase.md": "6381835df84949391d5b304c9de27568be9ff3eb",
     "0015-review-deployed-apps.md": "96803bd8adf8c009f6f421a74b8943e8652f98f2",
-    "0016-selective-refresh.md": "efdc2c0830e7cbe544c3fae5b30e4cb36da9ab2e",
+    "0016-selective-refresh.md": "858f403891a5909f3eec3b3775b1609948f6b3d2",
     "0017-navigation-sub-menus.md": "2ef89f816d63e8cbe9651d9fd10c3c9b920df18c",
     "0018-publishing-guards.md": "199b37e8c614ea326d85a559f12674b22e4bdee2",
     "0019-fail-closed-host-resolution.md": "0975d9367b39dfda1f6fdeb98f6d47c45cbecf1d",
-    "0020-deploy-updates-an-existing-app.md": "e735f21bb1d58060701c1a691d3ee4a9a0269dbb"
+    "0020-deploy-updates-an-existing-app.md": "e735f21bb1d58060701c1a691d3ee4a9a0269dbb",
+    "0021-kit-motion-and-city-trips-flagship.md": "f64e84d80bb6a08d36c6d926220cc3fe8b11df2c",
+    "0022-ask-genie-side-panel.md": "a6502b4aa3259ed630af3dd8b6ab87c14900c2af",
+    "0023-query-review.md": "7b72de333e3235abe2930715bbc184738662da08",
+    "0024-usage-records-dataset-filters.md": "7177af4ed4feab91dd67b7b8966fa683d9faecdb",
+    "0025-rename-to-lakedash.md": "eca6d2e350df9aeb8761f6606df38c7ebfdfff78"
   }
 }
