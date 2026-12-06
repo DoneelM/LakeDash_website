@@ -221,6 +221,7 @@ datasets:
           <li>A loader gets rows, not a source’s raw text or JSON, so text-parsing loaders need rewriting.</li>
           <li>Scripts run wrapped in a function, so a top-level <code>return</code> or <code>document.currentScript</code> behaves differently.</li>
           <li>Drafts are hidden, not secret: anyone with repository access can read them.</li>
+          <li>No artifact sample ships today: the old demo read TPC-H data whose charts were flat, so it was removed. Tests build artifact pages to cover the runtime, and the next import becomes the working example.</li>
         </ul>
         <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0011-claude-dashboard-artifacts.md">Decision 0011 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/AUTHORING.md#importing-a-claude-dashboard">AUTHORING.md: importing ↗</a><a class="tech-back" href="../#card-claude-artifacts">← Back to the card</a></p>
       </section>
@@ -503,10 +504,14 @@ dash.refreshAll();      // force every loaded dataset</code></pre>
         <h2 id="ask-genie-title">Ask Genie</h2>
         <p class="tech-summary">Plain-English questions answered by a curated Genie space, with the viewer’s access and the page’s filters.</p>
         <h3>How it works</h3>
-        <p>A <code>genie:</code> block names a Genie space per environment. The portal’s backend calls the Genie Conversation API with the viewer’s token (the app’s <code>genie</code> user scope), never as the service principal, and refuses the bar on dashboards with <code>auth: app</code> data. Because the API has no context field, the server builds a short, capped plain-text preamble: the dashboard title, its <code>about</code> text, its SQL parameters and the current view from <code>dash.genieContext()</code>. It goes with the first question and again when the view changes. The page polls for the answer, then shows the text, up to 200 result rows and the SQL. Usage events record the dashboard and person, never the question.</p>
+        <p>A <code>genie:</code> block names a Genie space per environment. The portal’s backend calls the Genie Conversation API with the viewer’s token (the app’s <code>genie</code> user scope), never as the service principal, and refuses Ask Genie on dashboards with <code>auth: app</code> data. Because the API has no context field, the server builds a short, capped plain-text preamble: the dashboard title, its <code>about</code> text, its SQL parameters and the current view from <code>dash.genieContext()</code>. It goes with the first question and again when the view changes. The Ask Genie button sits at the bottom right. Opening it docks a full-height panel on the right, and the dashboard narrows to make room rather than being covered, so an answer sits beside the figures it is about. Below 900 px wide the panel covers the page. The page polls for the answer, then shows the text, up to 200 result rows and the SQL. Usage events record the dashboard and person, never the question.</p>
         <figure class="dg">
-          <div class="dg-flow"><div class="dg-node is-actor"><strong>Viewer asks</strong><span>a question in the bar</span></div><div class="dg-arrow"></div><div class="dg-node is-app"><strong>Portal adds context</strong><span>title, about, SQL parameters and the filters on screen</span></div><div class="dg-arrow"><span>viewer token</span></div><div class="dg-node is-data"><strong>Genie Conversation API</strong><span>the curated space for this environment</span></div><div class="dg-arrow"></div><div class="dg-node"><strong>Page polls</strong><span>from 1.5 s, backing off to 5 s, up to 5 min</span></div><div class="dg-arrow"></div><div class="dg-node is-go"><strong>Answer</strong><span>text, up to 200 rows and the SQL</span></div></div>
+          <div class="dg-flow"><div class="dg-node is-actor"><strong>Viewer asks</strong><span>a question in the side panel</span></div><div class="dg-arrow"></div><div class="dg-node is-app"><strong>Portal adds context</strong><span>title, about, SQL parameters and the filters on screen</span></div><div class="dg-arrow"><span>viewer token</span></div><div class="dg-node is-data"><strong>Genie Conversation API</strong><span>the curated space for this environment</span></div><div class="dg-arrow"></div><div class="dg-node"><strong>Page polls</strong><span>from 1.5 s, backing off to 5 s, up to 5 min</span></div><div class="dg-arrow"></div><div class="dg-node is-go"><strong>Answer</strong><span>text, up to 200 rows and the SQL</span></div></div>
           <figcaption>Genie never runs as the app, so Unity Catalog row filters apply to its answers too.</figcaption>
+        </figure>
+        <figure class="tech-capture is-wide">
+          <a href="../../assets/ask-genie.jpg"><img src="../../assets/ask-genie.jpg" width="1600" height="990" loading="lazy" alt="Bakery Franchises filtered to Japan, with the Ask Genie panel open beside it. The question “Which products sell best here, by revenue?” shows “Sent with: country = Japan”, and Genie answers with six products from Pearly Pies at $3,795 to Austin Almond Biscotti at $3,300, as text and a table."></a>
+          <figcaption>Captured from the Bakery Franchises sample with live data and a real Genie answer. The country filter is a SQL parameter, so it goes with the question without any page code; the six product totals add up to the revenue tile.</figcaption>
         </figure>
         <h3>Set it up</h3>
         <pre class="tech-code" tabindex="0"><code>genie:
@@ -522,8 +527,9 @@ dash.genieContext(() =&gt; ({ Period: 'January 2016', Borough: state.borough || 
           <li>Viewers need <code>CAN RUN</code> on the space and <code>SELECT</code> on its tables, and consent once to the <code>genie</code> scope.</li>
           <li>Answers come from the space’s own instructions and SQL, not the dashboard’s files, so they can drift. Check a few against the page first.</li>
           <li>Questions aren’t cached; each one runs SQL on the space’s warehouse.</li>
+          <li>With the navigation and the panel both open, the dashboard is about 700 px narrower, and the panel isn’t resizable.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0006-ask-genie-as-the-viewer.md">Decision 0006 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/OPERATIONS.md#ask-genie">OPERATIONS.md: Ask Genie ↗</a><a class="tech-back" href="../#card-ask-genie">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0006-ask-genie-as-the-viewer.md">Decision 0006 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0022-ask-genie-side-panel.md">Decision 0022 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/OPERATIONS.md#ask-genie">OPERATIONS.md: Ask Genie ↗</a><a class="tech-back" href="../#card-ask-genie">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="promotion" aria-labelledby="promotion-title">
@@ -620,21 +626,27 @@ databricks apps stop lakedash        # or the SDK: w.apps.stop("lakedash")</code
         <p class="tech-summary">Separate evidence for whether the app is up, whether the release is clean, and whether people use it.</p>
         <h3>How it works</h3>
         <p><code>/api/health</code> returns the environment, the number of live dashboards, any that failed validation (<code>broken</code>) and any switched off for this environment (<code>hidden</code>). <code>scripts/review_app.py</code> checks health and the security scan for the active deployment, read-only, with an explicit workspace profile. An unavailable or incomplete scan stays unverified, and the script exits nonzero for an unhealthy or unverified deployment, an open critical finding or a tracked rule that is still present. The operator then reviews the app’s Insights metrics in the workspace.</p>
-        <p>Every page view writes a <code>portal.usage</code> line to the app log. For adoption reporting over months, a Unity Catalog usage table can receive the same events in batches every minute.</p>
+        <p>Every statement the portal runs carries a query tag and a <code>/* lakedash:&lt;slug&gt;/&lt;dataset&gt; &lt;env&gt; */</code> comment. <code>scripts/query_review.py</code> reads <code>system.query.history</code>, read-only, and reports each dataset’s runs, distinct viewers (a count only), failures, cache hits, p50/p95 time, bytes and pruning. It flags poor pruning, spill, queueing, slow compiles, large scans that return few rows and slow p95, each with example statement IDs to open in Query Profile.</p>
+        <p>Every page view writes a <code>portal.usage</code> line to the app log. Loading a dataset with filters also records a <code>data</code> event with the dataset and the values bound to its query, for example <code>daily city=sydney</code>, at most once per person, dashboard and filter set every 30 minutes. For adoption reporting over months, a Unity Catalog usage table can receive the same events in batches every minute.</p>
         <h3>Set it up</h3>
         <pre class="tech-code" tabindex="0"><code>python scripts/review_app.py --profile &lt;profile&gt; --app &lt;app-name&gt; --env &lt;environment&gt; \
   --deployment &lt;active-deployment-id&gt;
 
 # src/environments.yml: off by default
 usage_table:
-  prod: main_prod.governance.lakedash_usage</code></pre>
+  prod: main_prod.governance.lakedash_usage
+
+python scripts/query_review.py --env prod --profile &lt;profile&gt; --warehouse &lt;id&gt; \
+  --days 14 --out usage/query-review-&lt;date&gt;.md</code></pre>
         <h3>Limits</h3>
         <ul class="tech-limits">
           <li>CI runs the static checks and tests; the review needs a deployed app and suitable access.</li>
           <li>The operator reads system metrics in the workspace UI, and a sparse metrics window can’t establish performance under load.</li>
-          <li>App logs are short-lived, and a failed usage-table write is logged and dropped.</li>
+          <li>App logs are short-lived, and a failed usage-table write is logged and dropped. A usage table created before filter events needs one <code>ALTER TABLE … ADD COLUMNS (detail STRING)</code>; until then only page views are written.</li>
+          <li>A filter value can itself be sensitive, such as a customer id in a dropdown. Restrict the usage table to match.</li>
+          <li>The query review needs <code>SELECT</code> on <code>system.query.history</code>, whose records arrive about an hour late. Statement text is masked for most people, so runs from before query tags were deployed need an account admin or a <code>databricks_pii_access</code> member to attribute them.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0015-review-deployed-apps.md">Decision 0015 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/OPERATIONS.md#review-a-deployment">Review a deployment ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/OPERATIONS.md#usage">Usage ↗</a><a class="tech-back" href="../#card-review-health">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0015-review-deployed-apps.md">Decision 0015 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0023-query-review.md">Decision 0023 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0024-usage-records-dataset-filters.md">Decision 0024 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/OPERATIONS.md#review-a-deployment">Review a deployment ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/OPERATIONS.md#usage">Usage ↗</a><a class="tech-back" href="../#card-review-health">← Back to the card</a></p>
       </section>
 
     </div>
