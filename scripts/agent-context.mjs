@@ -22,11 +22,13 @@ License: Apache 2.0
 
 ## Architecture and governance
 
-- A dashboard folder contains a dashboard.yml manifest, read-only SQL and an HTML view. Coding agents share the same authoring instructions. Review the code and the numbers before deploying.
+- LakeDash is agent-first. AGENTS.md (imported by CLAUDE.md for Claude Code) gives every coding agent the same rules and one shared workflow, docs/DASHBOARD_WORKFLOW.md: establish the brief, discover the data, build the folder, then prove the work and open a pull request.
+- A dashboard folder contains a dashboard.yml manifest, read-only SQL and an HTML view. Prove it with python scripts/check.py --static and python -m pytest -q (again with another PORTAL_ENV), then a local run.
+- People keep the go-live: the data team records a review of the page and shared SQL (scripts/approve.py), and merges into develop, release and main deploy dev, test and prod through CI/CD, with an approval for prod. Agents never deploy, grant access or start apps themselves.
 - By default, queries run as the signed-in viewer. Unity Catalog applies that viewer's grants, row filters and column masks at query time. LakeDash caches results separately per viewer and filter combination by default.
 - A dataset can opt into app authorization. Unity Catalog applies the app service principal's grants and policies, and approved viewers may share the cached result. Viewer-specific policies do not govern the shared result. Use shared caching only when the permitted audience can see the same data.
 - The freshness panel shows the underlying source tables, cache timing and known source changes. This signal can help users decide whether to rerun a query.
-- Databricks Genie One MCP can help authors find approved data. In-app Ask Genie is an optional feature backed by a configured Genie Agent and uses viewer authorization.
+- Databricks Genie One MCP can help authors find approved data. In-app Ask Genie is an optional feature backed by a configured Genie Agent and uses viewer authorization: a button at the bottom right opens a side panel, and the dashboard's filters go with each question.
 
 ## Worked cost example
 
@@ -55,6 +57,7 @@ Weekday scheduling models ${number.format(operatingHours('business'))} running h
 
 - [Feature overview](${website}features/) and [how each feature works](${website}features/how-it-works/)
 - [Project README and quickstart](${project}#quickstart-about-10-minutes)
+- [Agent instructions (AGENTS.md)](${project}/blob/main/AGENTS.md) and [the shared workflow](${guide('DASHBOARD_WORKFLOW')})
 - [Dashboard authoring contract](${guide('AUTHORING')})
 - [Business users and Genie One](${guide('BUSINESS_AUTHORS')})
 - [Power BI migration and metric reconciliation](${guide('MIGRATION')})
