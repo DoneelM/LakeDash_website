@@ -1,5 +1,5 @@
 name: Check showcase
-# Cloudflare Pages builds and publishes main to https://lakedash.dev, with a preview URL for every pull request.
+# A Cloudflare Worker (Workers Builds) builds and publishes main to https://lakedash.dev, with a preview URL for every pull request.
 # This workflow only checks: source rules, cost calculations and that the site builds.
 on:
   push:

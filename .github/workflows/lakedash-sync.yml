@@ -1,7 +1,7 @@
 name: LakeDash sync
 # Goes red when LakeDash's decision records have changed since the features
 # pages were last checked against them. It is a warning, not a gate: it never
-# blocks the Pages deploy. The daily run catches changes between site edits.
+# blocks the Cloudflare deploy. The daily run catches changes between site edits.
 on:
   pull_request:
     branches: [main]
