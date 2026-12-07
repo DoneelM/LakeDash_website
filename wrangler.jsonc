@@ -1,6 +1,6 @@
 // Cloudflare Workers Builds deploys this site as static assets: no Worker code runs.
 // The build command (set in the Cloudflare dashboard) is `npm run check && npm test && npm run build`,
-// and `npx wrangler deploy` then uploads dist/. `name` must match the Worker's name in the dashboard.
+// and `npx wrangler@4.171.0 deploy` then uploads dist/ (other branches: `npx wrangler preview`). `name` must match the Worker's name in the dashboard.
 {
   "name": "lakedash",
   "compatibility_date": "2026-11-01",
@@ -9,5 +9,8 @@
     // Unknown paths get dist/404.html with a 404 status, and /features serves /features/index.html.
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // Required by `npx wrangler preview` (Worker Previews for non-main branches). Empty on purpose:
+  // assets and compatibility settings stay at the top level and apply to Previews too.
+  "previews": {}
 }
