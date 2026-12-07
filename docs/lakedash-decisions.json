@@ -1,7 +1,7 @@
 {
   "repository": "DoneelM/LakeDash",
   "ref": "main",
-  "commit": "dd40eeb223b2bb67b9ebe023ef905fe33e475b85",
+  "commit": "fe945ed0d8a9c0e911ebd23a2adb3973876ea967",
   "records": {
     "0001-one-app-one-folder-per-dashboard.md": "9bc1fae65b1ffdf2b55572b5c53f83b684a86254",
     "0002-queries-run-as-the-viewer.md": "c28c6e6043be9e8149cf156d3d7e3accf34d5823",
@@ -25,6 +25,7 @@
     "0022-ask-genie-side-panel.md": "a6502b4aa3259ed630af3dd8b6ab87c14900c2af",
     "0023-query-review.md": "7b72de333e3235abe2930715bbc184738662da08",
     "0024-usage-records-dataset-filters.md": "7177af4ed4feab91dd67b7b8966fa683d9faecdb",
-    "0025-rename-to-lakedash.md": "eca6d2e350df9aeb8761f6606df38c7ebfdfff78"
+    "0025-rename-to-lakedash.md": "eca6d2e350df9aeb8761f6606df38c7ebfdfff78",
+    "0026-dashboard-actions-in-lakebase.md": "37c01d9dad4aca15fb5a50fbc4423bb43e8106c4"
   }
 }
